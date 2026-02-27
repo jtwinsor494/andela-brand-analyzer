@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Andela Brand Analyzer</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1 class="logo">Andela Brand Analyzer</h1>
+      <nav>
+        <button class="tab-btn active" data-tab="analyzer">Analyzer</button>
+        <button class="tab-btn" data-tab="about">About</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========== ANALYZER TAB ========== -->
+    <section id="tab-analyzer" class="tab-content active">
+      <div class="analyzer-layout">
+        <div class="input-panel">
+          <h2>Input</h2>
+          <p class="subtitle">Paste or upload any talent/staffing company communication</p>
+
+          <div class="input-area">
+            <textarea id="input-text" placeholder="Paste company text here — press releases, investor decks, website copy, earnings calls, CEO interviews..."></textarea>
+            <div class="char-count"><span id="char-count">0</span> characters</div>
+          </div>
+
+          <div id="drop-zone" class="drop-zone">
+            <div class="drop-zone-inner">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <p>Drop a file here or <label for="file-input" class="file-label">browse</label></p>
+              <p class="drop-hint">PPTX, PDF, DOCX, TXT, MD</p>
+            </div>
+            <input type="file" id="file-input" accept=".pptx,.pdf,.docx,.txt,.md" hidden>
+          </div>
+          <div id="file-status" class="file-status hidden"></div>
+
+          <div class="options">
+            <label class="checkbox-label">
+              <input type="checkbox" id="include-rewrite" checked>
+              <span>Include full rewrite with score delta</span>
+            </label>
+          </div>
+
+          <button id="analyze-btn" class="btn-primary">Analyze</button>
+        </div>
+
+        <div class="results-panel">
+          <div class="results-header">
+            <h2>Results</h2>
+            <button id="copy-btn" class="btn-secondary hidden">Copy</button>
+          </div>
+
+          <div id="score-bars" class="score-bars hidden"></div>
+          <div id="results" class="results-area">
+            <div class="results-placeholder">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+              <p>Paste text or upload a file, then click <strong>Analyze</strong></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ABOUT TAB ========== -->
+    <section id="tab-about" class="tab-content">
+      <div class="about-content">
+        <h2>How It Works</h2>
+        <ol>
+          <li><strong>Paste or upload</strong> any talent/staffing company communication &mdash; press releases, investor decks, website copy, earnings calls, CEO interviews.</li>
+          <li><strong>The tool sends it to Claude</strong> with the full scoring framework as a system prompt.</li>
+          <li><strong>Claude scores seven dimensions</strong>, checks four diagnostic tells, classifies the CEO archetype, maps the transition sequence, and provides line-by-line rewrites.</li>
+        </ol>
+
+        <h2>The Framework</h2>
+        <p>Developed across five phases of research analyzing seven companies, the framework spans the full spectrum from Adecco (7/35, perfect staffing-native) to Mercor (33/35, near-perfect AI-native).</p>
+        <p><strong>Validated finding:</strong> The chasm between 10 and 26 is nearly empty &mdash; companies cluster at extremes. You don't drift from staffing-native to AI-native. You jump &mdash; or you don't.</p>
+        <p><strong>Key insight unique to talent:</strong> The divergence is about what the worker <em>is</em> &mdash; a knowledge source teaching machines to reason, or a labor resource filling shifts and roles &mdash; not just what the product is.</p>
+
+        <h2>The Seven Dimensions</h2>
+        <table>
+          <thead><tr><th>Dimension</th><th>Core Question</th></tr></thead>
+          <tbody>
+            <tr><td><strong>D1: Self-Description</strong></td><td>What does the company say it IS?</td></tr>
+            <tr><td><strong>D2: Unit of Value</strong></td><td>What does the company say it SELLS?</td></tr>
+            <tr><td><strong>D3: Competitive Frame</strong></td><td>What does the company position AGAINST?</td></tr>
+            <tr><td><strong>D4: CEO/Founder Voice</strong></td><td>How does the leader frame reality?</td></tr>
+            <tr><td><strong>D5: Temporal Orientation</strong></td><td>How does the company talk about TIME?</td></tr>
+            <tr><td><strong>D6: Financial Narrative</strong></td><td>How does the company talk about MONEY?</td></tr>
+            <tr><td><strong>D7: Worker/Org Language</strong></td><td>How does the company describe PEOPLE?</td></tr>
+          </tbody>
+        </table>
+
+        <h2>The Four Diagnostic Tells</h2>
+        <table>
+          <thead><tr><th>Tell</th><th>Test</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Tell #1: The Placement Frame</strong></td><td>Remove "AI" from the description. Does it still work as a staffing company?</td></tr>
+            <tr><td><strong>Tell #2: The Metric Contradiction</strong></td><td>Read the CEO quote and CFO metrics side by side. Could they be from different companies?</td></tr>
+            <tr><td><strong>Tell #3: Vocabulary &ne; Worldview</strong></td><td>Separate adjectives from nouns. Are AI-native adjectives decorating staffing nouns?</td></tr>
+            <tr><td><strong>Tell #4: Unit-of-Value Anchor</strong></td><td>What number is the CEO proudest of? Placements or intelligence deployed?</td></tr>
+          </tbody>
+        </table>
+
+        <h2>The Five Laws of AI-Native Talent Language</h2>
+        <ol>
+          <li><strong>The Worker Disappears.</strong> AI-native talent companies describe intelligence sources, not workers.</li>
+          <li><strong>Revenue Is Paradigm Proof.</strong> Financial results prove intelligence demand is real &mdash; not that the company filled shifts efficiently.</li>
+          <li><strong>The CEO Predicts the Score.</strong> The founder's intellectual formation predicts the company's linguistic identity more than product or revenue.</li>
+          <li><strong>The Metrics Are the Identity.</strong> What you report to investors is your true self.</li>
+          <li><strong>The Chasm Is Real.</strong> Companies cluster at extremes. The middle is nearly empty.</li>
+        </ol>
+
+        <h2>Validated Benchmarks</h2>
+        <table>
+          <thead><tr><th>Company</th><th>Score</th><th>Zone</th></tr></thead>
+          <tbody>
+            <tr><td>Adecco</td><td>7/35</td><td class="zone-staffing">Staffing-Native</td></tr>
+            <tr><td>Randstad</td><td>10/35</td><td class="zone-staffing">Staffing-Native</td></tr>
+            <tr><td>Andela</td><td>18/35</td><td class="zone-transitional">Transitional</td></tr>
+            <tr><td>Micro1</td><td>26/35</td><td class="zone-ai-leaning">AI-Leaning</td></tr>
+            <tr><td>Scale AI</td><td>27/35</td><td class="zone-ai-leaning">AI-Leaning</td></tr>
+            <tr><td>Turing</td><td>28/35</td><td class="zone-ai-leaning">AI-Leaning</td></tr>
+            <tr><td>Mercor</td><td>33/35</td><td class="zone-ai-native">AI-Native</td></tr>
+          </tbody>
+        </table>
+
+        <h2>Tech Stack</h2>
+        <table>
+          <thead><tr><th>Component</th><th>Technology</th></tr></thead>
+          <tbody>
+            <tr><td>Runtime</td><td>Node.js + Express</td></tr>
+            <tr><td>AI</td><td>Anthropic API (Claude Sonnet) &mdash; streaming via SSE</td></tr>
+            <tr><td>File parsing</td><td>JSZip + fast-xml-parser (PPTX/DOCX), unpdf (PDF)</td></tr>
+            <tr><td>Styling</td><td>Vanilla CSS</td></tr>
+          </tbody>
+        </table>
+
+        <h2>Credits</h2>
+        <p>Built with Claude Code by Anthropic. The framework was developed by John Winsor.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // --- Tab Navigation ---
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // --- Character Count ---
+    const inputText = document.getElementById('input-text');
+    const charCount = document.getElementById('char-count');
+    inputText.addEventListener('input', () => {
+      charCount.textContent = inputText.value.length;
+    });
+
+    // --- File Upload ---
+    const dropZone = document.getElementById('drop-zone');
+    const fileInput = document.getElementById('file-input');
+    const fileStatus = document.getElementById('file-status');
+
+    dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+    dropZone.addEventListener('drop', e => {
+      e.preventDefault();
+      dropZone.classList.remove('drag-over');
+      if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+    });
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files.length) handleFile(fileInput.files[0]);
+    });
+
+    async function handleFile(file) {
+      const allowed = ['.pptx', '.pdf', '.docx', '.txt', '.md'];
+      const ext = '.' + file.name.split('.').pop().toLowerCase();
+      if (!allowed.includes(ext)) {
+        fileStatus.textContent = 'Unsupported file type. Use PPTX, PDF, DOCX, TXT, or MD.';
+        fileStatus.className = 'file-status error';
+        return;
+      }
+
+      fileStatus.textContent = `Extracting text from ${file.name}...`;
+      fileStatus.className = 'file-status';
+
+      const formData = new FormData();
+      formData.append('file', file);
+
+      try {
+        const res = await fetch('/upload', { method: 'POST', body: formData });
+        const data = await res.json();
+        if (data.error) throw new Error(data.error);
+        inputText.value = data.text;
+        charCount.textContent = data.text.length;
+        fileStatus.textContent = `Extracted ${data.text.length} characters from ${file.name}`;
+        fileStatus.className = 'file-status success';
+      } catch (err) {
+        fileStatus.textContent = `Error: ${err.message}`;
+        fileStatus.className = 'file-status error';
+      }
+    }
+
+    // --- Markdown Rendering (lightweight) ---
+    function renderMarkdown(md) {
+      // Use the marked library loaded below, or fall back to basic rendering
+      if (window.marked) {
+        return window.marked.parse(md);
+      }
+      return md
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/^### (.+)$/gm, '<h3>$1</h3>')
+        .replace(/^## (.+)$/gm, '<h2>$1</h2>')
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*(.+?)\*/g, '<em>$1</em>')
+        .replace(/`(.+?)`/g, '<code>$1</code>')
+        .replace(/\n/g, '<br>');
+    }
+
+    // --- Score Parsing & Bar Rendering ---
+    function parseScores(text) {
+      const dimensions = [
+        { key: 'D1', label: 'Self-Description' },
+        { key: 'D2', label: 'Unit of Value' },
+        { key: 'D3', label: 'Competitive Frame' },
+        { key: 'D4', label: 'CEO/Founder Voice' },
+        { key: 'D5', label: 'Temporal Orientation' },
+        { key: 'D6', label: 'Financial Narrative' },
+        { key: 'D7', label: 'Worker/Org Language' }
+      ];
+
+      const scores = [];
+      for (const dim of dimensions) {
+        // Match patterns like "D1 | 3" or "D1: Self-Description | 3" or "| D1 | 3 |"
+        const patterns = [
+          new RegExp(`${dim.key}[^|]*\\|\\s*(\\d)`, 'i'),
+          new RegExp(`${dim.key}[:\\s]+.*?\\b([1-5])\\b`, 'i'),
+          new RegExp(`\\|\\s*${dim.key}[^|]*\\|\\s*(\\d)\\s*\\|`, 'i')
+        ];
+        let score = null;
+        for (const pat of patterns) {
+          const m = text.match(pat);
+          if (m) { score = parseInt(m[1]); break; }
+        }
+        scores.push({ ...dim, score });
+      }
+      return scores;
+    }
+
+    function getScoreColor(score) {
+      if (score <= 2) return '#C0392B'; // red - staffing-native
+      if (score === 3) return '#E8A838'; // gold - transitional
+      return '#0D7C66'; // teal - AI-native
+    }
+
+    function getZoneLabel(composite) {
+      if (composite <= 14) return { label: 'STAFFING-NATIVE', color: '#C0392B' };
+      if (composite <= 21) return { label: 'TRANSITIONAL', color: '#E8A838' };
+      if (composite <= 28) return { label: 'AI-LEANING', color: '#0D7C66' };
+      return { label: 'AI-NATIVE', color: '#0D7C66' };
+    }
+
+    function renderScoreBars(scores) {
+      const container = document.getElementById('score-bars');
+      const validScores = scores.filter(s => s.score !== null);
+      if (validScores.length === 0) { container.classList.add('hidden'); return; }
+
+      const composite = validScores.reduce((sum, s) => sum + s.score, 0);
+      const zone = getZoneLabel(composite);
+
+      let html = '<div class="score-grid">';
+      for (const s of scores) {
+        if (s.score === null) continue;
+        const pct = (s.score / 5) * 100;
+        const color = getScoreColor(s.score);
+        html += `
+          <div class="score-row">
+            <span class="score-label">${s.key} ${s.label}</span>
+            <div class="score-track">
+              <div class="score-fill" style="width:${pct}%;background:${color}"></div>
+            </div>
+            <span class="score-value">${s.score}/5</span>
+          </div>`;
+      }
+      html += `
+        <div class="composite-row">
+          <span class="composite-label">COMPOSITE</span>
+          <div class="score-track">
+            <div class="score-fill" style="width:${(composite / 35) * 100}%;background:${zone.color}"></div>
+          </div>
+          <span class="composite-value">${composite}/35</span>
+          <span class="zone-badge" style="background:${zone.color}">${zone.label}</span>
+        </div>`;
+      html += '</div>';
+
+      container.innerHTML = html;
+      container.classList.remove('hidden');
+    }
+
+    // --- Analysis ---
+    const analyzeBtn = document.getElementById('analyze-btn');
+    const resultsDiv = document.getElementById('results');
+    const copyBtn = document.getElementById('copy-btn');
+    const scoreBars = document.getElementById('score-bars');
+    let fullResponse = '';
+
+    analyzeBtn.addEventListener('click', async () => {
+      const text = inputText.value.trim();
+      if (!text) return;
+
+      analyzeBtn.disabled = true;
+      analyzeBtn.textContent = 'Analyzing...';
+      copyBtn.classList.add('hidden');
+      scoreBars.classList.add('hidden');
+      resultsDiv.innerHTML = '<div class="streaming-cursor"></div>';
+      fullResponse = '';
+
+      try {
+        const response = await fetch('/analyze', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            text,
+            includeRewrite: document.getElementById('include-rewrite').checked
+          })
+        });
+
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = '';
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split('\n');
+          buffer = lines.pop(); // Keep incomplete line in buffer
+
+          for (const line of lines) {
+            if (line.startsWith('data: ')) {
+              const data = line.slice(6);
+              if (data === '[DONE]') continue;
+              try {
+                const parsed = JSON.parse(data);
+                if (parsed.error) {
+                  resultsDiv.innerHTML = `<div class="error-msg">Error: ${parsed.error}</div>`;
+                  return;
+                }
+                if (parsed.text) {
+                  fullResponse += parsed.text;
+                  resultsDiv.innerHTML = renderMarkdown(fullResponse);
+                }
+              } catch (e) { /* skip malformed */ }
+            }
+          }
+        }
+
+        // Final render + score bars
+        resultsDiv.innerHTML = renderMarkdown(fullResponse);
+        const scores = parseScores(fullResponse);
+        renderScoreBars(scores);
+        copyBtn.classList.remove('hidden');
+
+      } catch (err) {
+        resultsDiv.innerHTML = `<div class="error-msg">Error: ${err.message}</div>`;
+      } finally {
+        analyzeBtn.disabled = false;
+        analyzeBtn.textContent = 'Analyze';
+      }
+    });
+
+    // --- Copy ---
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(fullResponse).then(() => {
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => { copyBtn.textContent = 'Copy'; }, 2000);
+      });
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</body>
+</html>

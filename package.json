@@ -1,0 +1,20 @@
+{
+  "name": "talent-analyzer",
+  "version": "1.0.0",
+  "description": "AI-Native Talent Language Analyzer — scores, diagnoses, and rewrites talent/staffing communications",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
+    "dotenv": "^17.3.1",
+    "express": "^4.21.0",
+    "fast-xml-parser": "^4.5.0",
+    "jszip": "^3.10.1",
+    "marked": "^15.0.0",
+    "multer": "^1.4.5-lts.1",
+    "unpdf": "^0.12.0"
+  }
+}
