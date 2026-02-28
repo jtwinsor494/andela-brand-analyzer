@@ -9,7 +9,7 @@ async function* analyze(inputText, options = {}) {
     throw new Error('ANTHROPIC_API_KEY environment variable is not set');
   }
 
-  const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+  const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY.trim() });
 
   const userMessage = options.includeRewrite
     ? `Analyze this text using the full framework. Include line-by-line rewrites and score delta.\n\n---\n\n${inputText}`
