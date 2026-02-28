@@ -5,7 +5,7 @@ const Anthropic = require('@anthropic-ai/sdk');
 const frameworkPrompt = fs.readFileSync(path.join(__dirname, 'framework-prompt.md'), 'utf-8');
 
 async function* analyze(inputText, options = {}) {
-  const client = new Anthropic();
+  const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
   const userMessage = options.includeRewrite
     ? `Analyze this text using the full framework. Include line-by-line rewrites and score delta.\n\n---\n\n${inputText}`
