@@ -5,6 +5,10 @@ const Anthropic = require('@anthropic-ai/sdk');
 const frameworkPrompt = fs.readFileSync(path.join(__dirname, 'framework-prompt.md'), 'utf-8');
 
 async function* analyze(inputText, options = {}) {
+  if (!process.env.ANTHROPIC_API_KEY) {
+    throw new Error('ANTHROPIC_API_KEY environment variable is not set');
+  }
+
   const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
   const userMessage = options.includeRewrite
